@@ -66,11 +66,11 @@ Each step scales the original width and height by the same factor used for encod
 
 ImgCat stops searching when the encoded size is within 1% of `targetSize`, with a minimum tolerance of 1 KiB and a maximum of 1 MiB.
 
-| Target size | Tolerance | Example target | Within tolerance |
+| Target size (*T*) | Tolerance | Example target | Within tolerance |
 | --- | --- | --- | --- |
-| Up to 100 KiB | ±1 KiB | 50 KiB | 49–51 KiB |
-| Above 100 KiB and below 100 MiB | ±1% | 500 KiB | 495–505 KiB |
-| 100 MiB or more | ±1 MiB | 1 GiB | 1023–1025 MiB |
+| *T* ≤ 100 KiB | ±1 KiB | 50 KiB | 49–51 KiB |
+| 100 KiB < *T* < 100 MiB | ±1% | 500 KiB | 495–505 KiB |
+| *T* ≥ 100 MiB | ±1 MiB | 1 GiB | 1023–1025 MiB |
 
 The search also stops when the relative search interval falls below 1% or a dimension would round to zero. It returns the closest result it found, which can fall outside the ranges above. For a strict limit, always check `blob.size`.
 
