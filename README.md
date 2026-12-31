@@ -108,29 +108,6 @@ export default defineConfig({
 })
 ```
 
-## Build from source
-
-```shell
-git clone https://github.com/molvqingtai/imgcat.git
-cd imgcat
-pnpm install --frozen-lockfile
-pnpm build
-```
-
-The [web app](./web) and [Chrome extension](./extension) share the same interface, 13 languages and compression workers. You can drop or paste images, compare each result with its original, then download individual files or a ZIP. Images stay on your device. The workers use Canvas for JPEG, PNG and WebP, and WebAssembly for AVIF encoding.
-
-### Web app
-
-Run `pnpm dev:web` for local development. To build the site, run `pnpm build:web` and serve `web/dist` at the root of an HTTPS origin or on localhost. The production app works offline once the service worker finishes caching its files.
-
-Set `SITE_URL` at build time for absolute canonical and sharing links. On Vercel, the build defaults to `VERCEL_PROJECT_PRODUCTION_URL`.
-
-### Chrome extension
-
-Run `pnpm build:extension`, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `extension/dist`. Click the ImgCat toolbar icon to open the app in a new tab. The extension works offline from the first launch.
-
-Run `pnpm pack:extension` to build the [Chrome Web Store](./extension/STORE.md) ZIP at `.output/imgcat-<version>-chrome.zip`. See the [privacy policy](./PRIVACY.md).
-
 ## Tests and benchmarks
 
 Run `pnpm format` to format TypeScript files in place. The checks below use `pnpm format:check` to verify formatting without changing any files.
