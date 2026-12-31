@@ -44,8 +44,8 @@
   },
   "homepage": "https://github.com/molvqingtai/imgcat#readme",
   "devDependencies": {
-    "tsdown": "^0.23.10",
-    "typescript": "^7.0.2"
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2"
   },
   "publishConfig": {
     "access": "public"
