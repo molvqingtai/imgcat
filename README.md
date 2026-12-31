@@ -28,15 +28,6 @@ const avif = await imgcat(file, {
 })
 ```
 
-### Migrating from ImgCap
-
-ImgCat continues the [ImgCap](https://github.com/molvqingtai/imgcap) core library. To keep the original Canvas behavior, change only the module path. Both packages export a default function, `imgcat` and the legacy name `imgcap`.
-
-```diff
-- import imgcap from 'imgcap'
-+ import imgcap from '@imgcat/canvas'
-```
-
 ## API
 
 ```ts
