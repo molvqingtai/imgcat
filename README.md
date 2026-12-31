@@ -14,7 +14,7 @@ Or use [WebAssembly](./wasm) for AVIF encoding with [jSquash](https://github.com
 $ pnpm install @imgcat/wasm
 ```
 
-**[Web app](#web-app)** · **[Chrome extension](#chrome-extension)**
+**[Live demo](https://imgcap.vercel.app/)** · **[Chrome Web Store](https://chromewebstore.google.com/detail/imgcap/hojelhcohenedgbgakiphklfkfcijjjf)**
 
 ## Why?
 
