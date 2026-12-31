@@ -12,7 +12,7 @@ $ pnpm install @imgcat/canvas
 $ pnpm install @imgcat/wasm
 ```
 
-**[Live demo](https://imgcap.vercel.app/)** · **[Chrome Web Store](https://chromewebstore.google.com/detail/imgcap/hojelhcohenedgbgakiphklfkfcijjjf)**
+**[Live demo](https://imgcat-app.vercel.app/)** · **[Chrome Web Store](https://chromewebstore.google.com/detail/hojelhcohenedgbgakiphklfkfcijjjf)**
 
 ## Why?
 

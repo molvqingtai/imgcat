@@ -1,7 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
   "installCommand": "pnpm install --frozen-lockfile --ignore-scripts",
-  "buildCommand": "pnpm run build:web",
+  "buildCommand": "SITE_URL=${SITE_URL:-https://imgcat-app.vercel.app} pnpm run build:web",
   "outputDirectory": "web/dist",
   "cleanUrls": true
 }

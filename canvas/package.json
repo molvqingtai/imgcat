@@ -1,6 +1,6 @@
 {
   "name": "@imgcat/canvas",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Compress images to a target size in the browser using OffscreenCanvas.",
   "type": "module",
   "main": "./dist/index.js",

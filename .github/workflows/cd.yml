@@ -2,28 +2,64 @@ name: CD
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [CI]
+  push:
     branches: [master]
-    types: [completed]
+  pull_request:
+    branches: [master]
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
     uses: ./.github/workflows/ci.yml
 
-  release:
+  deploy:
     needs: verify
-    # Manual runs verify above. Automatic runs reuse the successful push check.
-    if: >-
-      !cancelled() && (
-        needs.verify.result == 'success' ||
-        (github.event_name == 'workflow_run' && vars.AUTO_RELEASE == 'true' &&
-         github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
-      )
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: imgcat-production
+    outputs:
+      deployed: ${{ steps.production.outputs.deployed }}
+    steps:
+      - name: Deploy the tested master commit to Vercel
+        id: production
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          SITE_URL: https://imgcat-app.vercel.app
+        run: |
+          check_master() {
+            local current
+            current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+            if [[ "$current" != "$GITHUB_SHA" ]]; then
+              echo "A newer commit is on master. Skipping this run."
+              exit 0
+            fi
+          }
+          check_master
+          deployed() {
+            test "$(curl -fsS --max-time 10 "$SITE_URL/commit.txt?sha=$GITHUB_SHA" 2>/dev/null)" = "$GITHUB_SHA"
+          }
+          if ! deployed; then
+            curl -fsS --max-time 30 -X POST "$DEPLOY_HOOK" | jq -e '.job.id'
+          fi
+          for attempt in {1..48}; do
+            check_master
+            if deployed; then
+              echo "deployed=true" >> "$GITHUB_OUTPUT"
+              echo "Deployed $GITHUB_SHA to $SITE_URL"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Vercel did not serve the tested commit"
+          exit 1
+
+  release:
+    needs: deploy
+    if: needs.deploy.outputs.deployed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency: imgcat-release
@@ -35,7 +71,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -46,7 +81,13 @@ jobs:
           version: latest
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: npm install -g npm@latest
-      - run: pnpm exec semantic-release
+      - run: pnpm run build
+      - name: Publish both packages via npm trusted publishing
+        run: |
+          if git describe --tags --match 'v[0-9]*' --abbrev=0 >/dev/null 2>&1; then
+            pnpm exec semantic-release
+          else
+            bash scripts/first-release.sh
+          fi
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,6 +1,6 @@
 # @imgcat/canvas
 
-Compress a file in the browser using the original [ImgCap](https://github.com/molvqingtai/imgcap) pipeline. Requires `createImageBitmap` and `OffscreenCanvas`.
+Compress a file in the browser using Canvas. Requires `createImageBitmap` and `OffscreenCanvas`.
 
 [![version](https://img.shields.io/github/v/release/molvqingtai/imgcat)](https://github.com/molvqingtai/imgcat/releases) [![workflow](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions) [![download](https://img.shields.io/npm/dt/@imgcat/canvas)](https://www.npmjs.com/package/@imgcat/canvas) [![npm package minimized gzipped size](https://img.shields.io/bundlejs/size/@imgcat/canvas)](https://www.npmjs.com/package/@imgcat/canvas)
 

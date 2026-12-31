@@ -40,6 +40,8 @@ export default defineConfig({
       generateBundle: {
         order: 'post',
         handler(_, bundle) {
+          const commit = process.env.VERCEL_GIT_COMMIT_SHA
+          if (commit) this.emitFile({ type: 'asset', fileName: 'commit.txt', source: commit })
           const sw = bundle['sw.js']
           if (!sw || sw.type !== 'chunk') this.error('Missing web service worker')
           // The first page load happens before the service worker controls the
