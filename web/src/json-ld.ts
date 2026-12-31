@@ -10,8 +10,7 @@ const DATA = {
   url: document.querySelector<HTMLLinkElement>('link[rel=canonical]')?.href ?? location.origin,
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Any (browser)',
-  description:
-    'Compress JPG, PNG, WebP and AVIF images to a target file size entirely in the browser. Nothing is uploaded.',
+  description: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   license: 'https://opensource.org/licenses/MIT',
 }

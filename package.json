@@ -1,5 +1,6 @@
 {
   "name": "imgcat",
+  "description": "Intelligently compress images to approximately the file size you choose.",
   "type": "module",
   "repository": {
     "type": "git",

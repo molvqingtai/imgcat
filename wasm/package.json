@@ -1,7 +1,7 @@
 {
   "name": "@imgcat/wasm",
   "version": "2.0.0",
-  "description": "Compress images to a target size in the browser using jSquash and WebAssembly.",
+  "description": "Intelligently compress images to approximately the file size you choose.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
