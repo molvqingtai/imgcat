@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml) [![TypeScript](https://img.shields.io/github/languages/top/molvqingtai/imgcat)](./core/index.ts) [![MIT license](https://img.shields.io/github/license/molvqingtai/imgcat)](./LICENSE)
 
-Compress images in the browser to approximately the file size you choose.
+Intelligently compress images to approximately the file size you choose.
 
 ## Why?
 
