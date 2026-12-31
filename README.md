@@ -8,8 +8,6 @@ Intelligently compress images to approximately the file size you choose.
 $ pnpm install @imgcat/canvas
 ```
 
-Or use [WebAssembly](./wasm) for AVIF encoding with [jSquash](https://github.com/jamsinclair/jSquash).
-
 ```shell
 $ pnpm install @imgcat/wasm
 ```
