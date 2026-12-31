@@ -6,7 +6,15 @@ Compress images in the browser to approximately the file size you choose.
 
 ## Why?
 
-A user selects a 6 MiB photo for a form with a 2 MiB upload limit. A “File too large” error sends them off to resize the photo by hand. ImgCat can do that work in the browser before the upload.
+A user selects a 6 MiB photo for a form with a 2 MiB upload limit. Why ask them to resize it by hand when your app can do it for them?
+
+```text
+// Before: User sees error, leaves frustrated
+❌ "File too large: Image upload size cannot exceed 2MB"
+
+// After: Seamless auto-compression
+✅ await imgcat(userPhoto, { targetSize: 2 * 1024 * 1024 })
+```
 
 The same quality setting can produce very different file sizes for different photos. Give ImgCat a target in bytes and it uses binary search to adjust dimensions and quality together.
 
