@@ -1,6 +1,6 @@
-import { createImgcat, type Imgcat } from '../../shared'
+import { createImgcat, type Imgcat } from '../../core'
 
-export type { ImageType, Options } from '../../shared'
+export type { ImageType, Options } from '../../core'
 
 /** Compress a browser image using the original ImgCap Canvas pipeline. */
 export const imgcat: Imgcat = createImgcat<ImageBitmap>({

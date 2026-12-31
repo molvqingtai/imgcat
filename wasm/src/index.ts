@@ -1,7 +1,7 @@
 import resize from '@jsquash/resize'
-import { createImgcat, type ImageType, type Imgcat } from '../../shared'
+import { createImgcat, type ImageType, type Imgcat } from '../../core'
 
-export type { ImageType, Options } from '../../shared'
+export type { ImageType, Options } from '../../core'
 
 const codecs = {
   'image/jpeg': () => import('@jsquash/jpeg'),

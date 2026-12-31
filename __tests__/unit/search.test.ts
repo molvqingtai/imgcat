@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { createImgcat } from '../../shared'
+import { createImgcat } from '../../core'
 
 const input = new Blob(['image'], { type: 'image/png' })
 const output = (size: number) => new Blob([new Uint8Array(size)], { type: 'image/jpeg' })
