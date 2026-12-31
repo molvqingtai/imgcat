@@ -1,20 +1,35 @@
-# ImgCat
+# <img src=".github/logo.svg" width="42" height="42" align="center" alt=""> ImgCat
 
-[![CI](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml)
+[![CI](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml) [![TypeScript](https://img.shields.io/github/languages/top/molvqingtai/imgcat)](./core/index.ts) [![MIT license](https://img.shields.io/github/license/molvqingtai/imgcat)](./LICENSE)
 
-Compress a browser image to approximately the file size you choose. Both packages use the same binary search and accept the same options.
+Compress images in the browser to approximately the file size you choose.
+
+## Why?
+
+A user selects a 6 MiB photo for a form with a 2 MiB upload limit. A “File too large” error sends them off to resize the photo by hand. ImgCat can do that work in the browser before the upload.
+
+The same quality setting can produce very different file sizes for different photos. Give ImgCat a target in bytes and it uses binary search to adjust dimensions and quality together.
+
+## Usage
+
+Both packages accept the same options.
 
 | Package | When to choose it |
 | --- | --- |
 | [`@imgcat/canvas`](./canvas) | Use the browser's built-in codecs with no runtime dependencies. Requires `createImageBitmap` and `OffscreenCanvas`. |
 | [`@imgcat/wasm`](./wasm) | Use [jSquash](https://github.com/jamsinclair/jSquash) for decoding, resizing and encoding, including AVIF. Requires WebAssembly and `ImageData`. |
 
-## Usage
+For a strict upload limit, check the returned file size before uploading.
 
 ```ts
 import imgcat from '@imgcat/canvas'
 
-const avatar = await imgcat(file, { targetSize: 500 * 1024 })
+const limit = 2 * 1024 * 1024
+const photo = await imgcat(file, { targetSize: limit })
+
+if (photo.size <= limit) {
+  await upload(photo)
+}
 ```
 
 To encode AVIF independently of the browser's Canvas support, use the WASM package.
@@ -28,7 +43,7 @@ const avif = await imgcat(file, {
 })
 ```
 
-## API
+### API
 
 ```ts
 type ImageType = 'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif'
@@ -45,7 +60,19 @@ declare function imgcat(input: Blob, options: Options): Promise<Blob>
 - Omit `outputType` to keep the input format. If the input already fits and no conversion is needed, you get the original object back.
 - The Canvas encoder can fall back to PNG. Check the returned Blob's `type` when the format matters.
 
-Each step scales the original width, height and encoding quality by the same midpoint. PNG uses lossless encoding, so only its dimensions change. The search keeps the closest result and stops within 1% of the target size (at least 1 KiB and at most 1 MiB of tolerance) or when the relative search interval falls below 1%. The result can exceed the target. Check `blob.size` before uploading to a service with a strict limit.
+Each step scales the original width and height by the same factor used for encoding quality. PNG uses lossless encoding, so only its dimensions change.
+
+#### Tolerance Behavior
+
+ImgCat stops searching when the encoded size is within 1% of `targetSize`, with a minimum tolerance of 1 KiB and a maximum of 1 MiB.
+
+| Target size | Tolerance | Example target | Within tolerance |
+| --- | --- | --- | --- |
+| Up to 100 KiB | ±1 KiB | 50 KiB | 49–51 KiB |
+| Above 100 KiB and below 100 MiB | ±1% | 500 KiB | 495–505 KiB |
+| 100 MiB or more | ±1 MiB | 1 GiB | 1023–1025 MiB |
+
+The search also stops when the relative search interval falls below 1% or a dimension would round to zero. It returns the closest result it found, which can fall outside the ranges above. For a strict limit, always check `blob.size`.
 
 ## Vite
 
@@ -70,7 +97,7 @@ export default defineConfig({
 
 ## Build from source
 
-The workspace root is private. Each library builds independently and includes TypeScript declarations.
+The [public ImgCat repository](https://github.com/molvqingtai/imgcat) contains both packages. Each builds independently and includes TypeScript declarations.
 
 ```sh
 git clone https://github.com/molvqingtai/imgcat.git
@@ -84,6 +111,8 @@ pnpm --filter @imgcat/wasm pack
 Install the resulting `.tgz` from the corresponding package directory in your app with `pnpm add /path/to/package.tgz`.
 
 ## Tests and benchmarks
+
+Run `pnpm format` to format TypeScript files in place. The checks below use `pnpm format:check` to verify formatting without changing any files.
 
 ```sh
 pnpm --filter __tests__ exec playwright install chromium

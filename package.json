@@ -1,6 +1,5 @@
 {
   "name": "imgcat",
-  "private": true,
   "type": "module",
   "repository": {
     "type": "git",
