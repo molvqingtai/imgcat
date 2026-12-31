@@ -1,0 +1,61 @@
+{
+  "name": "@imgcat/wasm",
+  "version": "1.0.0",
+  "description": "Compress images to a target size in the browser using jSquash and WebAssembly.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "tsdown src/index.ts --platform browser --dts --format esm --sourcemap --watch",
+    "build": "tsdown src/index.ts --platform browser --dts --format esm --sourcemap --minify --clean",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "image",
+    "compression",
+    "resize",
+    "target-size",
+    "jpeg",
+    "png",
+    "webp",
+    "avif",
+    "webassembly",
+    "wasm",
+    "jsquash"
+  ],
+  "author": "molvqingtai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/molvqingtai/imgcat.git",
+    "directory": "wasm"
+  },
+  "bugs": {
+    "url": "https://github.com/molvqingtai/imgcat/issues"
+  },
+  "homepage": "https://github.com/molvqingtai/imgcat#readme",
+  "dependencies": {
+    "@jsquash/avif": "^2.1.1",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/png": "^3.1.1",
+    "@jsquash/resize": "^2.1.1",
+    "@jsquash/webp": "^1.5.0"
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

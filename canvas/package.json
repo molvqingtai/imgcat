@@ -1,0 +1,53 @@
+{
+  "name": "@imgcat/canvas",
+  "version": "1.0.0",
+  "description": "Compress images to a target size in the browser using OffscreenCanvas.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "tsdown src/index.ts --platform browser --dts --format esm --sourcemap --watch",
+    "build": "tsdown src/index.ts --platform browser --dts --format esm --sourcemap --minify --clean",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "image",
+    "compression",
+    "resize",
+    "target-size",
+    "jpeg",
+    "png",
+    "webp",
+    "avif",
+    "canvas",
+    "offscreen-canvas"
+  ],
+  "author": "molvqingtai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/molvqingtai/imgcat.git",
+    "directory": "canvas"
+  },
+  "bugs": {
+    "url": "https://github.com/molvqingtai/imgcat/issues"
+  },
+  "homepage": "https://github.com/molvqingtai/imgcat#readme",
+  "devDependencies": {
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

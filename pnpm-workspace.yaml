@@ -1,0 +1,7 @@
+packages:
+  - 'canvas'
+  - 'wasm'
+  - '__tests__'
+
+allowBuilds:
+  esbuild: true
