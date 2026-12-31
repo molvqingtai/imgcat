@@ -6,7 +6,7 @@ Compress a file in the browser using the original [ImgCap](https://github.com/mo
 $ pnpm install @imgcat/canvas
 ```
 
-```ts
+```typescript
 import imgcat from '@imgcat/canvas'
 
 const webp = await imgcat(file, { targetSize: 300 * 1024, outputType: 'image/webp' })

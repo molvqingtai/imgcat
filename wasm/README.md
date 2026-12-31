@@ -6,7 +6,7 @@ Compress a file in the browser with [jSquash](https://github.com/jamsinclair/jSq
 $ pnpm install @imgcat/wasm
 ```
 
-```ts
+```typescript
 import imgcat from '@imgcat/wasm'
 
 const avif = await imgcat(file, { targetSize: 300 * 1024, outputType: 'image/avif' })

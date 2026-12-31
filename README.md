@@ -18,7 +18,7 @@ $ pnpm install @imgcat/wasm
 
 A user selects a 6 MiB photo for a form with a 2 MiB upload limit. Why ask them to resize it by hand when your app can do it for them?
 
-```text
+```typescript
 // Before: User sees error, leaves frustrated
 ❌ "File too large: Image upload size cannot exceed 2MB"
 
@@ -34,7 +34,7 @@ Both packages accept the same options and include TypeScript declarations. [Canv
 
 For a strict upload limit, check the returned file size before uploading.
 
-```ts
+```typescript
 import imgcat from '@imgcat/canvas'
 
 const limit = 2 * 1024 * 1024
@@ -47,7 +47,7 @@ if (photo.size <= limit) {
 
 To encode AVIF independently of the browser's Canvas support, use the WASM package.
 
-```ts
+```typescript
 import imgcat from '@imgcat/wasm'
 
 const avif = await imgcat(file, {
@@ -58,7 +58,7 @@ const avif = await imgcat(file, {
 
 ### API
 
-```ts
+```typescript
 type ImageType = 'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif'
 
 interface Options {
@@ -91,7 +91,7 @@ The search also stops when the relative search interval falls below 1% or a dime
 
 When developing with `@imgcat/wasm`, keep the codec modules out of Vite's dependency pre-bundling so their relative WASM URLs resolve correctly.
 
-```ts
+```typescript
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -110,7 +110,7 @@ export default defineConfig({
 
 ## Build from source
 
-```sh
+```shell
 git clone https://github.com/molvqingtai/imgcat.git
 cd imgcat
 pnpm install --frozen-lockfile
@@ -121,7 +121,7 @@ pnpm build
 
 Run `pnpm format` to format TypeScript files in place. The checks below use `pnpm format:check` to verify formatting without changing any files.
 
-```sh
+```shell
 pnpm --filter __tests__ exec playwright install chromium
 pnpm lint
 pnpm format:check
