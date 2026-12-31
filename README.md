@@ -70,7 +70,7 @@ export default defineConfig({
 
 ## Build from source
 
-Use Node.js 26 and pnpm. The workspace root is private. Each library builds independently and includes TypeScript declarations.
+The workspace root is private. Each library builds independently and includes TypeScript declarations.
 
 ```sh
 git clone https://github.com/molvqingtai/imgcat.git

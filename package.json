@@ -2,7 +2,6 @@
   "name": "imgcat",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/molvqingtai/imgcat.git"
