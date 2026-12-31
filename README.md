@@ -1,8 +1,8 @@
-# <img src=".github/logo.svg" width="42" height="42" align="center" alt=""> ImgCat
+<img src="web/src/assets/logo-lockup.svg" width="240" height="63" alt="ImgCat">
 
 Intelligently compress images to approximately the file size you choose.
 
-[![CI](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml) [![TypeScript](https://img.shields.io/github/languages/top/molvqingtai/imgcat)](./core/index.ts) [![MIT license](https://img.shields.io/github/license/molvqingtai/imgcat)](./LICENSE)
+[![version](https://img.shields.io/github/v/release/molvqingtai/imgcat)](https://github.com/molvqingtai/imgcat/releases) [![workflow](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions) [![download](https://img.shields.io/npm/dt/@imgcat/canvas)](https://www.npmjs.com/package/@imgcat/canvas) [![npm package minimized gzipped size](https://img.shields.io/bundlejs/size/@imgcat/canvas)](https://www.npmjs.com/package/@imgcat/canvas)
 
 ```shell
 $ pnpm install @imgcat/canvas
@@ -13,6 +13,8 @@ Or use [WebAssembly](./wasm) for AVIF encoding with [jSquash](https://github.com
 ```shell
 $ pnpm install @imgcat/wasm
 ```
+
+**[Web app](#web-app)** · **[Chrome extension](#chrome-extension)**
 
 ## Why?
 
@@ -117,6 +119,20 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
+The [web app](./web) and [Chrome extension](./extension) share the same interface, 13 languages and compression workers. You can drop or paste images, compare each result with its original, then download individual files or a ZIP. Images stay on your device. The workers use Canvas for JPEG, PNG and WebP, and WebAssembly for AVIF encoding.
+
+### Web app
+
+Run `pnpm dev:web` for local development. To build the site, run `pnpm build:web` and serve `web/dist` at the root of an HTTPS origin or on localhost. The production app works offline once the service worker finishes caching its files.
+
+Set `SITE_URL` at build time for absolute canonical and sharing links. On Vercel, the build defaults to `VERCEL_PROJECT_PRODUCTION_URL`.
+
+### Chrome extension
+
+Run `pnpm build:extension`, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `extension/dist`. Click the ImgCat toolbar icon to open the app in a new tab. The extension works offline from the first launch.
+
+Run `pnpm pack:extension` to build the [Chrome Web Store](./extension/STORE.md) ZIP at `.output/imgcat-<version>-chrome.zip`. See the [privacy policy](./PRIVACY.md).
+
 ## Tests and benchmarks
 
 Run `pnpm format` to format TypeScript files in place. The checks below use `pnpm format:check` to verify formatting without changing any files.
@@ -127,8 +143,11 @@ pnpm lint
 pnpm format:check
 pnpm check
 pnpm test
+pnpm test:apps
 pnpm benchmark
 ```
+
+`pnpm test:apps` runs the production site and unpacked Chrome extension in Chromium. Run `pnpm build` first.
 
 The benchmark runs 15 input, format and target combinations in headless Chromium. Each engine gets one warm-up and five timed runs per case. The CSV rows include the requested and actual MIME types, output bytes, pixel dimensions and median time in milliseconds. Only compare timings when the actual formats match.
 

@@ -27,7 +27,9 @@ jobs:
           version: latest
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run build
+      - run: node scripts/pack-extension.mjs
       - run: pnpm run lint
       - run: pnpm run format:check
       - run: pnpm run check
       - run: pnpm run test
+      - run: pnpm run test:apps

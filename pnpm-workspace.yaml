@@ -1,6 +1,8 @@
 packages:
   - 'canvas'
   - 'wasm'
+  - 'web'
+  - 'extension'
   - '__tests__'
 
 allowBuilds:

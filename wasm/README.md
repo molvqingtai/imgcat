@@ -2,6 +2,8 @@
 
 Compress a file in the browser with [jSquash](https://github.com/jamsinclair/jSquash) WebAssembly codecs. Supports JPEG, PNG, WebP and AVIF for input and output.
 
+[![version](https://img.shields.io/github/v/release/molvqingtai/imgcat)](https://github.com/molvqingtai/imgcat/releases) [![workflow](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions) [![download](https://img.shields.io/npm/dt/@imgcat/wasm)](https://www.npmjs.com/package/@imgcat/wasm) [![npm package minimized gzipped size](https://img.shields.io/bundlejs/size/@imgcat/wasm)](https://www.npmjs.com/package/@imgcat/wasm)
+
 ```shell
 $ pnpm install @imgcat/wasm
 ```
