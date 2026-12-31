@@ -2,6 +2,10 @@
 
 Compress a file in the browser using the original [ImgCap](https://github.com/molvqingtai/imgcap) pipeline. Requires `createImageBitmap` and `OffscreenCanvas`.
 
+```shell
+$ pnpm install @imgcat/canvas
+```
+
 ```ts
 import imgcat from '@imgcat/canvas'
 

@@ -2,6 +2,10 @@
 
 Compress a file in the browser with [jSquash](https://github.com/jamsinclair/jSquash) WebAssembly codecs. Supports JPEG, PNG, WebP and AVIF for input and output.
 
+```shell
+$ pnpm install @imgcat/wasm
+```
+
 ```ts
 import imgcat from '@imgcat/wasm'
 

@@ -1,8 +1,18 @@
 # <img src=".github/logo.svg" width="42" height="42" align="center" alt=""> ImgCat
 
+Intelligently compress images to approximately the file size you choose.
+
 [![CI](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml/badge.svg)](https://github.com/molvqingtai/imgcat/actions/workflows/ci.yml) [![TypeScript](https://img.shields.io/github/languages/top/molvqingtai/imgcat)](./core/index.ts) [![MIT license](https://img.shields.io/github/license/molvqingtai/imgcat)](./LICENSE)
 
-Intelligently compress images to approximately the file size you choose.
+```shell
+$ pnpm install @imgcat/canvas
+```
+
+Or use [WebAssembly](./wasm) for AVIF encoding with [jSquash](https://github.com/jamsinclair/jSquash).
+
+```shell
+$ pnpm install @imgcat/wasm
+```
 
 ## Why?
 
@@ -20,12 +30,7 @@ The same quality setting can produce very different file sizes for different pho
 
 ## Usage
 
-Both packages accept the same options.
-
-| Package | When to choose it |
-| --- | --- |
-| [`@imgcat/canvas`](./canvas) | Use the browser's built-in codecs with no runtime dependencies. Requires `createImageBitmap` and `OffscreenCanvas`. |
-| [`@imgcat/wasm`](./wasm) | Use [jSquash](https://github.com/jamsinclair/jSquash) for decoding, resizing and encoding, including AVIF. Requires WebAssembly and `ImageData`. |
+Both packages accept the same options and include TypeScript declarations. [Canvas](./canvas) uses the browser’s built-in codecs and requires `createImageBitmap` and `OffscreenCanvas`. [WASM](./wasm) requires WebAssembly and `ImageData`.
 
 For a strict upload limit, check the returned file size before uploading.
 
@@ -105,18 +110,12 @@ export default defineConfig({
 
 ## Build from source
 
-The [public ImgCat repository](https://github.com/molvqingtai/imgcat) contains both packages. Each builds independently and includes TypeScript declarations.
-
 ```sh
 git clone https://github.com/molvqingtai/imgcat.git
 cd imgcat
 pnpm install --frozen-lockfile
 pnpm build
-pnpm --filter @imgcat/canvas pack
-pnpm --filter @imgcat/wasm pack
 ```
-
-Install the resulting `.tgz` from the corresponding package directory in your app with `pnpm add /path/to/package.tgz`.
 
 ## Tests and benchmarks
 
